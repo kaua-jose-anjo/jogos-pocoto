@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adivinhe o Anime • Pocotó Games</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">🐴 Pocotó Games</span>
+  <a href="../index.html">🏠 Início</a>
+  <a href="../8-ball/index.html">🎱 8-Ball</a>
+  <a href="../acerte-pocoto/acerteopocoto.html">🔨 Acerte o Pocotó</a>
+  <a href="../modo-carreira/index.html">⚽ Modo Carreira</a>
+  <a href="../five-nights-pocoto/index.html">🔦 Five Nights</a>
+  <a href="../defesa-celeiro/index.html">🛡️ Defesa do Celeiro</a>
+  <a href="index.html" class="active">🎌 Adivinhe o Anime</a>
+  <a href="../ranking/index.html">🏆 Ranking</a>
+</nav>
+
+<header>
+  <h1>🎌 Adivinhe o Anime</h1>
+  <div id="recorde">🏆 Recorde: 0</div>
+</header>
+
+<main>
+  <!-- LOBBY -->
+  <section id="lobby">
+    <nav class="abas">
+      <button class="aba ativa" data-aba="solo">🎯 Solo</button>
+      <button class="aba" data-aba="bot">🤖 Contra Bot</button>
+      <button class="aba" data-aba="sala">🏠 Sala Personalizada</button>
+    </nav>
+
+    <div class="card painel" id="p-solo">
+      <h2>Modo Solo</h2>
+      <label>Dificuldade
+        <select id="solo-dif">
+          <option value="facil">Fácil — Top 50</option>
+          <option value="medio">Médio — Top 51 a 250</option>
+          <option value="dificil">Difícil — Top 251 a 1000</option>
+          <option value="survival">Sobrevivência (60s por rodada)</option>
+        </select>
+      </label>
+      <button class="btn" id="ini-solo">Jogar</button>
+    </div>
+
+    <div class="card painel oculto" id="p-bot">
+      <h2>Contra o Bot (1v1)</h2>
+      <label>Nível do Bot
+        <select id="bot-nivel"><option value="facil">Fácil</option><option value="medio" selected>Médio</option><option value="dificil">Difícil</option></select>
+      </label>
+      <label>Animes
+        <select id="bot-dif"><option value="facil">Fácil (Top 50)</option><option value="medio">Médio (51–250)</option><option value="dificil">Difícil (251–1000)</option></select>
+      </label>
+      <label>Disputa
+        <select id="bot-rod"><option value="3">Melhor de 3</option><option value="5">Melhor de 5</option></select>
+      </label>
+      <button class="btn" id="ini-bot">Desafiar</button>
+    </div>
+
+    <div class="card painel oculto" id="p-sala">
+      <h2>Sala Personalizada</h2>
+      <div id="aviso-convite" class="aviso oculto"></div>
+      <div class="form-grid">
+        <label>Tipo de sala
+          <select id="s-tipo"><option value="solo">Solo</option><option value="bot">Contra Bot</option><option value="online">Online (amigos)</option></select>
+        </label>
+        <label id="box-bot" class="oculto">Nível do Bot
+          <select id="s-bot"><option value="facil">Fácil</option><option value="medio" selected>Médio</option><option value="dificil">Difícil</option></select>
+        </label>
+        <label>Dificuldade
+          <select id="s-dif"><option value="facil">Fácil</option><option value="medio">Médio</option><option value="dificil">Difícil</option><option value="aleatorio">Aleatório (Top 1–1000)</option></select>
+        </label>
+        <label>Grade
+          <select id="s-grade"><option value="3">3x3 (9 blocos)</option><option value="5" selected>5x5 (25 blocos)</option><option value="7">7x7 (49 blocos)</option></select>
+        </label>
+        <label>Tempo por rodada
+          <select id="s-tempo"><option value="0">Sem limite</option><option value="30">30s</option><option value="60">60s</option><option value="90">90s</option></select>
+        </label>
+        <label>Rodadas
+          <select id="s-rodadas"><option value="1">1</option><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option></select>
+        </label>
+        <label>Revelação automática
+          <select id="s-auto"><option value="0">Desligada</option><option value="5">+1 bloco a cada 5s</option><option value="10">+1 bloco a cada 10s</option><option value="15">+1 bloco a cada 15s</option></select>
+        </label>
+      </div>
+      <div id="box-online" class="oculto">
+        <div class="linha"><input id="s-link" readonly placeholder="O link da sala aparece aqui"><button class="btn sec" id="s-copiar">Copiar link</button></div>
+        <div class="linha"><input id="s-codigo" placeholder="Código da sala (ex: AB12CD)" maxlength="6"><button class="btn sec" id="s-entrar">Entrar com código</button></div>
+        <button class="btn sec" id="s-gerar">Gerar código / link</button>
+      </div>
+      <button class="btn" id="s-iniciar">Iniciar partida</button>
+    </div>
+  </section>
+
+  <!-- JOGO -->
+  <section id="jogo" class="oculto">
+    <div class="topo card">
+      <span id="i-rodada">Rodada 1</span>
+      <span id="i-tempo">⏱ --</span>
+      <span id="i-valor">💰 100</span>
+      <span id="placar"></span>
+    </div>
+    <div id="status">&nbsp;</div>
+    <div id="poster">
+      <img alt="Pôster oculto" referrerpolicy="no-referrer">
+      <div class="censura-titulo"></div>
+      <div id="grade"></div>
+    </div>
+    <div id="msg">&nbsp;</div>
+    <div class="acoes">
+      <button class="btn sec" id="b-revelar">🔍 Revelar bloco (−pontos)</button>
+      <button class="btn sec" id="b-desistir">🏳️ Desistir</button>
+    </div>
+    <div class="busca">
+      <input id="palpite" type="text" placeholder="Digite o nome do anime..." autocomplete="off">
+      <button class="btn" id="b-enviar">Chutar</button>
+      <ul id="sugestoes"></ul>
+    </div>
+  </section>
+
+  <!-- FIM -->
+  <div id="fim" class="oculto"><div class="card caixa">
+    <h2 id="fim-titulo"></h2><p id="fim-texto"></p>
+    <button class="btn" id="fim-again">Jogar de novo</button>
+    <button class="btn sec" id="fim-lobby">Voltar ao lobby</button>
+  </div></div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script src="../ranking.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
