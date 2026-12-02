@@ -5,7 +5,8 @@ window.PocotoRank = {
             poolWins: 0,
             careerOvr: 0,
             fnafNight: 0,
-            defenseWave: 0
+            defenseWave: 0,
+            animeScore: 0
         };
     },
 
@@ -15,23 +16,25 @@ window.PocotoRank = {
             poolWins: Number(stats.poolWins || 0),
             careerOvr: Number(stats.careerOvr || 0),
             fnafNight: Number(stats.fnafNight || 0),
-            defenseWave: Number(stats.defenseWave || 0)
+            defenseWave: Number(stats.defenseWave || 0),
+            animeScore: Number(stats.animeScore || 0)
         };
         return (
             s.pocotoScore +
             (s.poolWins * 50) +
             (s.careerOvr * 3) +
             (s.fnafNight * 40) +
-            (s.defenseWave * 15)
+            (s.defenseWave * 15) +
+            s.animeScore
         );
     },
 
     obterPatente(xp = 0) {
         const pontos = Number(xp || 0);
-        if (pontos >= 100000) return { titulo: 'Mestre Pocotó', icone: '👑', classe: 'rank-mestre' };
-        if (pontos >= 10000)  return { titulo: 'Lenda do Haras', icone: '🔥', classe: 'rank-lenda' };
-        if (pontos >= 5000)  return { titulo: 'Garanhão Campeão', icone: '🏆', classe: 'rank-campeao' };
-        if (pontos >= 1000)  return { titulo: 'Cavalo de Corrida', icone: '🐎', classe: 'rank-corrida' };
+        if (pontos >= 1500) return { titulo: 'Mestre Pocotó', icone: '👑', classe: 'rank-mestre' };
+        if (pontos >= 800)  return { titulo: 'Lenda do Haras', icone: '🔥', classe: 'rank-lenda' };
+        if (pontos >= 400)  return { titulo: 'Garanhão Campeão', icone: '🏆', classe: 'rank-campeao' };
+        if (pontos >= 150)  return { titulo: 'Cavalo de Corrida', icone: '🐎', classe: 'rank-corrida' };
         return { titulo: 'Pônei Iniciante', icone: '🐴', classe: 'rank-ponei' };
     },
 

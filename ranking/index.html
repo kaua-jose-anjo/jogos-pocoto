@@ -43,7 +43,7 @@
     nav a:hover { background: var(--g2); }
     nav a.active { background: var(--wood); }
 
-    main { max-width: 1120px; margin: 2rem auto; padding: 0 1rem; }
+    main { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
     .card {
       background: #fff;
       border-radius: 20px;
@@ -74,7 +74,7 @@
     .rank-mestre { background: #FFF8E1; color: #B28704; border: 1px solid #FFD54F; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    table { width: 100%; border-collapse: collapse; min-width: 880px; }
     th, td { padding: 0.85rem 0.75rem; text-align: left; border-bottom: 1px solid #EAE0D5; }
     th { background: var(--g1); color: #fff; font-size: 0.9rem; }
     th:first-child { border-top-left-radius: 10px; }
@@ -95,6 +95,7 @@
       <a href="../modo-carreira/index.html">⚽ Modo Carreira</a>
       <a href="../five-nights-pocoto/index.html">🔦 Five Nights</a>
       <a href="../defesa-celeiro/index.html">🛡️ Defesa do Celeiro</a>
+      <a href="../adivinha-anime/index.html">🎌 Adivinhe o Anime</a>
       <a href="index.html" class="active">🏆 Ranking</a>
     </nav>
   </header>
@@ -106,10 +107,10 @@
 
       <div class="ranks-legenda">
         <span class="badge-patente rank-ponei">🐴 Pônei Iniciante (0+ XP)</span>
-        <span class="badge-patente rank-corrida">🐎 Cavalo de Corrida (1000+ XP)</span>
-        <span class="badge-patente rank-campeao">🏆 Garanhão Campeão (5000+ XP)</span>
-        <span class="badge-patente rank-lenda">🔥 Lenda do Haras (10000+ XP)</span>
-        <span class="badge-patente rank-mestre">👑 Mestre Pocotó (100000+ XP)</span>
+        <span class="badge-patente rank-corrida">🐎 Cavalo de Corrida (150+ XP)</span>
+        <span class="badge-patente rank-campeao">🏆 Garanhão Campeão (400+ XP)</span>
+        <span class="badge-patente rank-lenda">🔥 Lenda do Haras (800+ XP)</span>
+        <span class="badge-patente rank-mestre">👑 Mestre Pocotó (1500+ XP)</span>
       </div>
 
       <div class="table-wrap">
@@ -120,6 +121,7 @@
               <th>Jogador</th>
               <th>Patente</th>
               <th>XP Total</th>
+              <th>🎌 Anime</th>
               <th>🛡️ Defesa</th>
               <th>🔨 Pocotó</th>
               <th>🎱 Sinuca</th>
@@ -128,7 +130,7 @@
             </tr>
           </thead>
           <tbody id="rankBody">
-            <tr><td colspan="9">Carregando classificação...</td></tr>
+            <tr><td colspan="10">Carregando classificação...</td></tr>
           </tbody>
         </table>
       </div>
@@ -172,7 +174,7 @@
           lista.sort((a, b) => b.xp - a.xp);
 
           if (!lista.length) {
-            tbody.innerHTML = '<tr><td colspan="9">Nenhum jogador registrado ainda.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="10">Nenhum jogador registrado ainda.</td></tr>';
             return;
           }
 
@@ -185,6 +187,7 @@
                 <td>${j.nome}${isMe ? ' (Você)' : ''}</td>
                 <td><span class="badge-patente ${j.pat.classe}">${j.pat.icone} ${j.pat.titulo}</span></td>
                 <td class="xp-val">${j.xp} XP</td>
+                <td>${j.st.animeScore || 0} pts</td>
                 <td>Onda ${j.st.defenseWave || 0}</td>
                 <td>${j.st.pocotoScore || 0} pts</td>
                 <td>${j.st.poolWins || 0} vit.</td>
@@ -194,7 +197,7 @@
             `;
           }).join('');
         } catch (err) {
-          tbody.innerHTML = '<tr><td colspan="9">Erro ao carregar ranking.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="10">Erro ao carregar ranking.</td></tr>';
         }
       }
     })();
