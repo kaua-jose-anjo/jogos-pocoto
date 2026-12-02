@@ -32,30 +32,30 @@ const nearPath = (x, y, d) => SEG.some(s => distSeg(x, y, s.a, s.b) < d);
 
 /* ================= DADOS ================= */
 const TYPES = {
-  coice: { id:'coice', emoji:'🐴', name:'Pocotó Coiceiro', role:'Corpo a corpo · Dano em área', cost:60, upg:[80,140], lv:[
-    { n:'Potro Valente', dmg:22, range:72, cd:1.1, push:22, stun:0, crit:0, fx:'Recuo pequeno', d:'Coice básico em área curta com pequeno recuo.' },
-    { n:'Garanhão de Ferro', dmg:33, range:86, cd:1.1, push:32, stun:.4, crit:0, fx:'Atordoa 0,4s', d:'Ferraduras reforçadas: raio maior, +50% de dano e atordoamento de 0,4s.' },
-    { n:'Lenda do Haras', dmg:70, range:104, cd:1.1, push:60, stun:.4, crit:.25, fx:'Onda sísmica · 25% crítico', d:'Ferraduras douradas: onda de choque sísmica, dano massivo, empurrão forte e 25% de crítico (2x).' } ] },
-  sniper: { id:'sniper', emoji:'🐎', name:'Pé-de-Pano Atirador', role:'Sniper · Alvo único', cost:80, upg:[100,170], lv:[
-    { n:'Vigia da Cerca', dmg:70, range:230, cd:2.2, pierce:1, fx:'Prioriza o mais forte', d:'Disparo único de longo alcance com dano alto.' },
-    { n:'Atirador de Elite', dmg:105, range:275, cd:2, pierce:1, ign:true, fx:'Ignora armadura · 2x vs Javali/Chefe', d:'Mira telescópica: mais alcance, ignora armadura e dobra o dano contra Javalis e Chefes.' },
-    { n:'Relâmpago Prateado', dmg:150, range:300, cd:1.8, pierce:3, ign:true, crit:.3, fx:'Perfura 3 · 30% crítico (2,5x)', d:'Disparo perfurante supersônico: atravessa até 3 inimigos e causa crítico devastador.' } ] },
-  feno: { id:'feno', emoji:'🌾', name:'Espantalho de Feno', role:'Controle · Lentidão', cost:70, upg:[80,140], lv:[
-    { n:'Espantalho Simples', range:135, cd:1.8, mode:'slow', slow:.3, st:2, r:48, fx:'Lentidão 30% por 2s', d:'Reduz a velocidade dos inimigos atingidos em 30% por 2 segundos.' },
-    { n:'Espantalho de Lama', range:145, cd:2.6, mode:'zone', kind:'mud', slow:.5, r:56, life:6, fx:'Poça de lama 50%', d:'Cria uma poça de lama persistente que reduz a velocidade em 50%.' },
-    { n:'Guardião da Tempestade', range:155, cd:3, mode:'zone', kind:'storm', slow:.65, r:68, life:5, dps:10, vuln:true, fx:'Lentidão 65% · +20% dano recebido', d:'Redemoinho de palha: 65% de lentidão, dano contínuo e inimigos sofrem +20% de dano das outras torres.' } ] },
-  galo: { id:'galo', emoji:'🐓', name:'Galo Metralhador', role:'Cadência rápida · DPS', cost:75, upg:[90,150], lv:[
-    { n:'Galo Garnisé', dmg:5, range:135, cd:.22, shots:1, fx:'Rajada de milho', d:'Rajada rápida de milhos de alcance médio.' },
-    { n:'Galo de Briga', dmg:5, range:140, cd:.11, shots:2, fx:'2 projéteis · cadência 2x', d:'Bico duplo: dobra a velocidade de ataque e dispara 2 projéteis simultâneos.' },
-    { n:'Fúria do Galinheiro', dmg:5, range:145, cd:.09, shots:2, ric:true, fx:'Pipocas ricocheteiam', d:'Metralhadora de pipocas explosivas que ricocheteiam para um segundo inimigo.' } ] },
-  fogo: { id:'fogo', emoji:'🔥', name:'Alazão Piromaníaco', role:'Elemental · Queimadura', cost:100, upg:[120,200], lv:[
-    { n:'Brasa Quente', dmg:20, range:145, cd:1.5, r:40, burn:8, bt:3, fx:'Queima 8/s por 3s', d:'Bola de fogo com explosão pequena e queimadura por 3 segundos.' },
-    { n:'Forja do Ferreiro', dmg:30, range:155, cd:1.5, r:56, burn:16, bt:3, blue:true, fx:'Chamas azuis · queima 16/s', d:'Chamas azuis: explosão maior e queimadura com o dobro de dano.' },
-    { n:'Fênix do Sertão', dmg:48, range:165, cd:1.6, r:72, burn:22, bt:4, blue:true, spread:true, patch:true, fx:'Trilha em chamas 4s · espalha fogo', d:'Meteoro solar que deixa a trilha em chamas por 4s e espalha o fogo para vizinhos.' } ] },
-  horta: { id:'horta', emoji:'🥕', name:'Horta de Cenouras', role:'Farm · Economia', cost:90, upg:[100,180], lv:[
-    { n:'Canteiro Pequeno', total:25, n2:2, int:9, fx:'2 colheitas por onda', d:'Produz +25 🥕 por onda divididos em 2 colheitas.' },
-    { n:'Estufa Adubada', total:55, n2:3, int:6, fx:'3 colheitas mais rápidas', d:'Produz +55 🥕 por onda divididos em 3 colheitas mais rápidas.' },
-    { n:'Fazenda Dourada', total:110, n2:4, int:5, gold:true, aura:.1, fx:'Cenouras douradas · aura +10% alcance', d:'Produz +110 🥕 por onda (douradas) e dá +10% de alcance às torres vizinhas.' } ] }
+  coice: { id:'coice', emoji:'🐴', name:'Pocotó Coiceiro', role:'Corpo a corpo · Dano em área', cost:60, upg:[160,280], lv:[
+    { n:'Potro Valente', dmg:16, range:65, cd:1.2, push:18, stun:0, crit:0, fx:'Recuo pequeno', d:'Coice básico em área curta com pequeno recuo.' },
+    { n:'Garanhão de Ferro', dmg:24, range:77, cd:1.2, push:26, stun:.1, crit:0, fx:'Atordoa 0,4s', d:'Ferraduras reforçadas: raio maior, +50% de dano e atordoamento de 0,4s.' },
+    { n:'Lenda do Haras', dmg:50, range:94, cd:1.2, push:48, stun:.2, crit:.2, fx:'Onda sísmica · 20% crítico', d:'Ferraduras douradas: onda de choque sísmica, dano massivo, empurrão forte e 20% de crítico (2x).' } ] },
+  sniper: { id:'sniper', emoji:'🐎', name:'Pé-de-Pano Atirador', role:'Sniper · Alvo único', cost:80, upg:[200,340], lv:[
+    { n:'Vigia da Cerca', dmg:50, range:205, cd:2.4, pierce:1, fx:'Prioriza o mais forte', d:'Disparo único de longo alcance com dano alto.' },
+    { n:'Atirador de Elite', dmg:75, range:245, cd:2.2, pierce:1, ign:true, fx:'Ignora armadura · 2x vs Javali/Chefe', d:'Mira telescópica: mais alcance, ignora armadura e dobra o dano contra Javalis e Chefes.' },
+    { n:'Relâmpago Prateado', dmg:105, range:270, cd:2, pierce:2, ign:true, crit:.25, fx:'Perfura 2 · 25% crítico (2,5x)', d:'Disparo perfurante supersônico: atravessa até 2 inimigos e causa crítico devastador.' } ] },
+  feno: { id:'feno', emoji:'🌾', name:'Espantalho de Feno', role:'Controle · Lentidão', cost:70, upg:[160,280], lv:[
+    { n:'Espantalho Simples', range:120, cd:2, mode:'slow', slow:.25, st:2, r:44, fx:'Lentidão 25% por 2s', d:'Reduz a velocidade dos inimigos atingidos em 25% por 2 segundos.' },
+    { n:'Espantalho de Lama', range:130, cd:2.8, mode:'zone', kind:'mud', slow:.4, r:52, life:5, fx:'Poça de lama 40%', d:'Cria uma poça de lama persistente que reduz a velocidade em 40%.' },
+    { n:'Guardião da Tempestade', range:140, cd:3.2, mode:'zone', kind:'storm', slow:.55, r:62, life:4, dps:7, vuln:true, fx:'Lentidão 55% · +20% dano recebido', d:'Redemoinho de palha: 55% de lentidão, dano contínuo e inimigos sofrem +20% de dano das outras torres.' } ] },
+  galo: { id:'galo', emoji:'🐓', name:'Galo Metralhador', role:'Cadência rápida · DPS', cost:75, upg:[180,300], lv:[
+    { n:'Galo Garnisé', dmg:3, range:120, cd:.26, shots:1, fx:'Rajada de milho', d:'Rajada rápida de milhos de alcance médio.' },
+    { n:'Galo de Briga', dmg:3, range:125, cd:.13, shots:2, fx:'2 projéteis · cadência 2x', d:'Bico duplo: dobra a velocidade de ataque e dispara 2 projéteis simultâneos.' },
+    { n:'Fúria do Galinheiro', dmg:3, range:130, cd:.11, shots:2, ric:true, fx:'Pipocas ricocheteiam', d:'Metralhadora de pipocas explosivas que ricocheteiam para um segundo inimigo.' } ] },
+  fogo: { id:'fogo', emoji:'🔥', name:'Alazão Piromaníaco', role:'Elemental · Queimadura', cost:100, upg:[240,400], lv:[
+    { n:'Brasa Quente', dmg:14, range:130, cd:1.6, r:36, burn:6, bt:3, fx:'Queima 6/s por 3s', d:'Bola de fogo com explosão pequena e queimadura por 3 segundos.' },
+    { n:'Forja do Ferreiro', dmg:21, range:140, cd:1.6, r:50, burn:11, bt:3, blue:true, fx:'Chamas azuis · queima 11/s', d:'Chamas azuis: explosão maior e queimadura com quase o dobro de dano.' },
+    { n:'Fênix do Sertão', dmg:34, range:150, cd:1.7, r:64, burn:15, bt:3, blue:true, spread:true, patch:true, fx:'Trilha em chamas 4s · espalha fogo', d:'Meteoro solar que deixa a trilha em chamas por 4s e espalha o fogo para vizinhos.' } ] },
+  horta: { id:'horta', emoji:'🥕', name:'Horta de Cenouras', role:'Farm · Economia', cost:90, upg:[200,360], lv:[
+    { n:'Canteiro Pequeno', total:20, n2:2, int:9, fx:'2 colheitas por onda', d:'Produz +20 🥕 por onda divididos em 2 colheitas.' },
+    { n:'Estufa Adubada', total:45, n2:3, int:6, fx:'3 colheitas mais rápidas', d:'Produz +45 🥕 por onda divididos em 3 colheitas mais rápidas.' },
+    { n:'Fazenda Dourada', total:88, n2:4, int:5, gold:true, aura:.1, fx:'Cenouras douradas · aura +10% alcance', d:'Produz +88 🥕 por onda (douradas) e dá +10% de alcance às torres vizinhas.' } ] }
 };
 const ORDER = ['coice','sniper','feno','galo','fogo','horta'];
 const EN = {
@@ -134,7 +134,7 @@ function buildWave(w) {
   return q;
 }
 function spawn(type) {
-  const d = EN[type], hp = d.hp * Math.pow(1.13, ondaAtual - 1);
+  const d = EN[type], hp = d.hp * ondaAtual; // vida = vida base × onda
   const e = { type, ...d, hp, max: hp, d: 0, x: -30, y: 90, slow: 0, slowT: 0, stun: 0, vuln: 0, burn: null,
     burnVis: 0, flash: 0, acc: 0, tc: 0, dead: false, rew: Math.round(d.rew * (1 + .06 * (ondaAtual - 1))) };
   enemies.push(e);
@@ -289,7 +289,7 @@ function explode(x, y, s) {
     hurt(e, s.dmg, { ign: true });
     if (!e.dead) ignite(e, s.burn, s.bt, !!s.spread);
   }
-  if (s.patch && zones.length < 40) zones.push({ x, y, r: 44, t: 4, life: 4, kind: 'fire', dps: 14, slow: 0 });
+  if (s.patch && zones.length < 40) zones.push({ x, y, r: 44, t: 4, life: 4, kind: 'fire', dps: 10, slow: 0 });
 }
 function impact(p) {
   const s = p.s;
